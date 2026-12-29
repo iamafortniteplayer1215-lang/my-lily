@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9f3">
+    <meta name="description" content="A little bouquet for Mahrukh, with a flower for every reason I love you.">
+    <title>For Mahrukh, with love</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #3d302e;
+        --muted: #786866;
+        --rose: #a63e55;
+        --paper: #fff9f3;
+        --green: #587756;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 10% 12%, #f9e6e1 0, transparent 34rem),
+          radial-gradient(ellipse at 92% 84%, #e8eee1 0, transparent 30rem),
+          var(--paper);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      button { font: inherit; }
+
+      .page {
+        width: min(100% - 32px, 850px);
+        min-height: 100vh;
+        margin: auto;
+        padding: 46px 0 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--rose);
+        font: 700 0.72rem/1.2 system-ui, sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 8vw, 4.7rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1;
+      }
+
+      h1 span { color: var(--rose); font-style: italic; }
+
+      .intro {
+        max-width: 38rem;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.8vw, 1.15rem);
+        line-height: 1.65;
+      }
+
+      .bouquet-card {
+        width: 100%;
+        margin-top: 24px;
+        padding: 16px 16px 20px;
+        overflow: hidden;
+        border: 1px solid #ecdcd3;
+        border-radius: 28px;
+        background: rgb(255 255 255 / 62%);
+        box-shadow: 0 22px 65px rgb(87 57 48 / 9%);
+      }
+
+      .bouquet {
+        position: relative;
+        width: min(100%, 690px);
+        height: clamp(270px, 48vw, 350px);
+        margin: auto;
+        isolation: isolate;
+      }
+
+      .stems {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .stems path {
+        fill: none;
+        stroke: var(--green);
+        stroke-linecap: round;
+        stroke-width: 5;
+      }
+
+      .stems .leaf { fill: #77916c; stroke: none; }
+      .stems .wrap { fill: #ead2c8; stroke: #d7b8ad; stroke-width: 2; }
+      .stems .ribbon { fill: #a64e5f; stroke: none; }
+
+      .flower {
+        position: absolute;
+        z-index: 1;
+        width: clamp(76px, 15vw, 110px);
+        min-height: 108px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        transform: translate(-50%, -36%);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .flower:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 5px;
+        border-radius: 16px;
+      }
+
+      .bloom {
+        position: relative;
+        display: block;
+        width: clamp(50px, 10vw, 70px);
+        height: clamp(50px, 10vw, 70px);
+        margin: 0 auto 8px;
+        transition: transform 220ms ease;
+      }
+
+      .flower:hover .bloom,
+      .flower[aria-pressed="true"] .bloom { transform: scale(1.13) rotate(-5deg); }
+
+      .petal {
+        position: absolute;
+        top: 2%;
+        left: 36%;
+        width: 28%;
+        height: 43%;
+        border-radius: 50% 50% 46% 46%;
+        background: var(--petal);
+        box-shadow: inset 0 0 0 1px rgb(80 45 45 / 7%);
+        transform-origin: 50% 112%;
+      }
+
+      .petal:nth-child(1) { transform: rotate(0deg); }
+      .petal:nth-child(2) { transform: rotate(45deg); }
+      .petal:nth-child(3) { transform: rotate(90deg); }
+      .petal:nth-child(4) { transform: rotate(135deg); }
+      .petal:nth-child(5) { transform: rotate(180deg); }
+      .petal:nth-child(6) { transform: rotate(225deg); }
+      .petal:nth-child(7) { transform: rotate(270deg); }
+      .petal:nth-child(8) { transform: rotate(315deg); }
+
+      .center {
+        position: absolute;
+        top: 38%;
+        left: 38%;
+        width: 24%;
+        height: 24%;
+        border: 2px solid rgb(135 87 28 / 35%);
+        border-radius: 50%;
+        background: #e8b861;
+      }
+
+      .flower-name {
+        display: block;
+        font: 600 clamp(0.65rem, 2vw, 0.78rem)/1.2 system-ui, sans-serif;
+        white-space: nowrap;
+      }
+
+      .lily { --petal: #fffdf7; left: 13%; top: 34%; }
+      .jaan { --petal: #ed91a0; left: 30%; top: 18%; }
+      .cutesy { --petal: #f6c7d2; left: 48%; top: 10%; }
+      .sweety { --petal: #f6d990; left: 67%; top: 19%; }
+      .love { --petal: #de8192; left: 85%; top: 35%; }
+      .life { --petal: #c7a4d5; left: 48%; top: 43%; }
+
+      .message {
+        min-height: 126px;
+        margin: 0;
+        padding: 17px 18px 12px;
+        border-top: 1px solid #eee0d9;
+      }
+
+      .message h2 {
+        margin: 0 0 7px;
+        color: var(--rose);
+        font-size: 1.5rem;
+        font-weight: 400;
+      }
+
+      .message p {
+        max-width: 38rem;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font: 0.8rem/1.5 system-ui, sans-serif;
+      }
+
+      footer {
+        margin-top: auto;
+        padding-top: 24px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-style: italic;
+      }
+
+      .heart { color: var(--rose); }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 520px) {
+        .page { width: min(100% - 20px, 850px); padding-top: 34px; }
+        .bouquet-card { padding: 8px 6px 14px; border-radius: 22px; }
+        .bouquet { height: 270px; }
+        .flower { min-height: 90px; }
+        .message { min-height: 140px; padding-inline: 8px; }
+        .lily { left: 12%; top: 37%; }
+        .jaan { left: 30%; top: 20%; }
+        .cutesy { left: 49%; top: 12%; }
+        .sweety { left: 69%; top: 21%; }
+        .love { left: 88%; top: 38%; }
+        .life { left: 50%; top: 50%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">Mahrukh, a little something just for you</p>
+      <h1>For my <span>Lily</span></h1>
+      <p class="intro">Six little flowers, each holding a reason you make my world feel softer and brighter. Tap one to see what it means.</p>
+
+      <section class="bouquet-card" aria-label="An interactive bouquet">
+        <div class="bouquet">
+          <svg class="stems" viewBox="0 0 700 400" aria-hidden="true" focusable="false">
+            <path d="M350 354 C310 280 150 220 91 120"/>
+            <path d="M350 354 C310 260 220 180 210 72"/>
+            <path d="M350 354 C333 250 326 130 336 40"/>
+            <path d="M350 354 C380 255 455 170 469 76"/>
+            <path d="M350 354 C420 285 545 230 595 125"/>
+            <path d="M350 354 C355 280 355 245 350 190"/>
+            <path class="leaf" d="M263 244 C217 232 199 204 203 181 C238 188 259 208 263 244Z"/>
+            <path class="leaf" d="M414 273 C459 250 481 222 480 199 C446 208 424 231 414 273Z"/>
+            <path class="leaf" d="M308 299 C270 293 249 273 245 254 C276 257 298 273 308 299Z"/>
+            <path class="leaf" d="M390 311 C426 293 447 274 450 254 C420 261 400 279 390 311Z"/>
+            <path class="wrap" d="M265 266 Q350 302 435 266 L383 383 Q350 397 317 383Z"/>
+            <path class="ribbon" d="M330 311 Q350 294 370 311 Q370 330 350 334 Q330 330 330 311Z"/>
+            <path class="ribbon" d="M339 327 L326 354 L349 343 L359 356 L361 328Z"/>
+          </svg>
+
+          <button class="flower lily" type="button" aria-pressed="false" aria-label="My Lily">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">My Lily</span>
+          </button>
+          <button class="flower jaan" type="button" aria-pressed="false" aria-label="My Jaan">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">My Jaan</span>
+          </button>
+          <button class="flower cutesy" type="button" aria-pressed="false" aria-label="My Cutesy">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">My Cutesy</span>
+          </button>
+          <button class="flower sweety" type="button" aria-pressed="false" aria-label="My Sweety">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">My Sweety</span>
+          </button>
+          <button class="flower love" type="button" aria-pressed="false" aria-label="My Love">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">My Love</span>
+          </button>
+          <button class="flower life" type="button" aria-pressed="false" aria-label="Love of my life">
+            <span class="bloom" aria-hidden="true">
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+              <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span>
+            </span>
+            <span class="flower-name" aria-hidden="true">Love of my life</span>
+          </button>
+        </div>
+
+        <div class="message" aria-live="polite" aria-atomic="true">
+          <h2 id="message-title">A flower for every you</h2>
+          <p id="message-copy">Choose any bloom in the bouquet. I tucked a little piece of my heart into each one.</p>
+        </div>
+      </section>
+
+      <p class="hint">Each flower has its own little note. Pick one and see.</p>
+      <footer>All my love, today and always <span class="heart" aria-hidden="true">♥</span></footer>
+    </main>
+    <script>
+      const notes = {
+        lily: {
+          title: "My Lily",
+          copy: "You bring a quiet kind of beauty to everything around you. You’re my gentle place to land, and my favorite flower in every season."
+        },
+        jaan: {
+          title: "My Jaan",
+          copy: "You’re so close to my heart that this little bouquet would be missing its sunshine without you. My jaan, you make every day matter more."
+        },
+        cutesy: {
+          title: "My Cutesy",
+          copy: "Your sweet little ways, your smile, and the way you make me laugh are some of my favorite things in the whole world."
+        },
+        sweety: {
+          title: "My Sweety",
+          copy: "You make ordinary moments feel warm and lovely. This sunny bloom is for all the sweetness you bring into my life."
+        },
+        love: {
+          title: "My Love",
+          copy: "You are the person I want beside me for the big adventures and the quiet little moments. I love you more than a page could say."
+        },
+        life: {
+          title: "Love of my life",
+          copy: "Of all the beautiful things in my world, you are my favorite. Here’s to choosing you, appreciating you, and loving you—always."
+        }
+      };
+
+      const flowers = document.querySelectorAll(".flower");
+      const title = document.querySelector("#message-title");
+      const copy = document.querySelector("#message-copy");
+
+      flowers.forEach((flower) => {
+        flower.addEventListener("click", () => {
+          const note = notes[flower.classList[1]];
+          flowers.forEach((item) => item.setAttribute("aria-pressed", String(item === flower)));
+          title.textContent = note.title;
+          copy.textContent = note.copy;
+        });
+      });
+    </script>
+  </body>
+</html>
